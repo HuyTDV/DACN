@@ -1,0 +1,15 @@
+# Các file tạm của hệ thống
+.DS_Store
+Thumbs.db
+
+# File cấu hình của Cloudflare hoặc các công cụ khác
+cloudflared.exe
+*.log
+
+# Nếu sau này bạn có dùng thư viện bên ngoài (Composer/Node)
+/vendor/
+/node_modules/
+
+# Thư mục upload ảnh (thường ta không đẩy ảnh cá nhân lên Git)
+/assets/uploads/avatars/*
+!/assets/uploads/avatars/.gitkeep

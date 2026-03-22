@@ -1,0 +1,925 @@
+/* =========================================================
+   1. HỆ THỐNG BIẾN MÀU (THEME VARIABLES)
+========================================================= */
+
+/* --- ☀️ SÁNG (LIGHT) --- */
+:root,
+[data-theme="light"] {
+  --bg-main: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-chat-box: #f0f2f5;
+  --text-main: #1c1e21;
+  --text-secondary: #65676b;
+  --accent-color: #0084ff;
+  --msg-sent: #0084ff;
+  --msg-received: #ffffff;
+  --border-color: #e0e0e0;
+  --header-bg: #ffffff;
+  --input-bg: #f0f2f5;
+  --hover-bg: #e4e6ea;
+  --welcome-icon: #d0d7de;
+}
+
+/* --- 🌙 TỐI (DARK) --- */
+[data-theme="dark"] {
+  --bg-main: #18191a;
+  --bg-card: #242526;
+  --bg-sidebar: #242526;
+  --bg-chat-box: #18191a;
+  --text-main: #e4e6eb;
+  --text-secondary: #b0b3b8;
+  --accent-color: #2e89ff;
+  --msg-sent: #0084ff;
+  --msg-received: #3a3b3c;
+  --border-color: #3e4042;
+  --header-bg: #242526;
+  --input-bg: #3a3b3c;
+  --hover-bg: #3a3b3c;
+  --welcome-icon: #3e4042;
+}
+
+/* --- 🎄 GIÁNG SINH --- */
+[data-theme="xmas"] {
+  --bg-main: #fffafa;
+  --bg-card: #ffffff;
+  --bg-sidebar: #f0f8ff;
+  --bg-chat-box: #f9f9f9;
+  --text-main: #2f4f4f;
+  --text-secondary: #65676b;
+  --msg-sent: #d42426;
+  --msg-received: #ffffff;
+  --accent-color: #165b33;
+  --border-color: #dcdcdc;
+  --header-bg: #165b33;
+  --input-bg: #f0f2f5;
+  --hover-bg: #e8f5e9;
+  --welcome-icon: #c8e6c9;
+}
+
+/* --- 🧧 TẾT --- */
+[data-theme="tet"] {
+  --bg-main: #fff5e6;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffe4b5;
+  --bg-chat-box: #fffaf0;
+  --text-main: #8b0000;
+  --text-secondary: #a52a2a;
+  --msg-sent: #ff4500;
+  --msg-received: #ffffff;
+  --accent-color: #d42426;
+  --border-color: #f5deb3;
+  --header-bg: #d42426;
+  --input-bg: #fdf5e6;
+  --hover-bg: #fde8c8;
+  --welcome-icon: #f5deb3;
+}
+
+/* =========================================================
+   2. RESET & GLOBAL
+========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* =========================================================
+   3. AUTH / PROFILE BOX
+========================================================= */
+.auth-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+}
+
+.auth-box {
+  background: var(--bg-card);
+  padding: 60px 45px;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-box h2 {
+  color: var(--accent-color);
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.auth-box p {
+  color: var(--text-secondary);
+  margin-bottom: 38px;
+  font-size: 21px;
+}
+
+.input-group {
+  margin-bottom: 23px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 18px 23px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  border-radius: 12px;
+  font-size: 22px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: var(--accent-color);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 18px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.toggle-auth {
+  margin-top: 30px;
+  font-size: 21px;
+  color: var(--text-secondary);
+}
+
+.toggle-auth a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* =========================================================
+   4. LAYOUT CHAT CHÍNH
+========================================================= */
+.chat-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-main);
+  overflow: hidden;
+}
+
+/* =========================================================
+   5. SIDEBAR TRÁI
+========================================================= */
+.sidebar {
+  width: 360px;
+  min-width: 280px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 16px 20px;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+  font-size: 17px;
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 6px;
+  transition: background 0.2s;
+}
+
+.user-profile:hover {
+  background: var(--hover-bg);
+}
+
+/* Thanh tìm kiếm */
+.sidebar-search {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-sidebar);
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sidebar-search input:focus {
+  border-color: var(--accent-color);
+}
+
+/* =========================================================
+   6. AVATAR
+========================================================= */
+.avatar {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-sidebar);
+  background-color: var(--text-secondary);
+}
+
+.status-dot.online {
+  background-color: #31a24c;
+}
+
+/* =========================================================
+   7. DANH SÁCH LIÊN HỆ
+========================================================= */
+.contact-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.contact-list::-webkit-scrollbar {
+  width: 4px;
+}
+.contact-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.contact-item {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  border-radius: 10px;
+  margin: 2px 8px;
+}
+
+.contact-item:hover {
+  background-color: var(--hover-bg);
+}
+.contact-item.active {
+  background-color: var(--input-bg);
+}
+
+.contact-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.contact-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-last-msg {
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.contact-item.unread .contact-name {
+  font-weight: 800;
+}
+.contact-item.unread .contact-last-msg {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.unread-badge {
+  background-color: #f02849;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   8. KHU VỰC CHAT (PHẢI)
+========================================================= */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Màn hình chào */
+.welcome-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-secondary);
+  background: var(--bg-chat-box);
+  text-align: center;
+  padding: 40px;
+}
+
+.welcome-icon {
+  font-size: 72px;
+  color: var(--welcome-icon);
+  margin-bottom: 8px;
+}
+
+.welcome-screen h2 {
+  font-size: 24px;
+  color: var(--text-main);
+}
+.welcome-screen p {
+  font-size: 16px;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+/* Header chat */
+.chat-header {
+  padding: 14px 20px;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.chat-partner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.partner-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-name {
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.partner-status {
+  font-size: 13px;
+  color: #31a24c;
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.chat-header-actions i {
+  color: var(--accent-color);
+  font-size: 18px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chat-header-actions i:hover {
+  opacity: 0.7;
+}
+
+/* Khu vực tin nhắn */
+.chat-messages {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--bg-chat-box);
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+/* Bong bóng tin nhắn */
+.message {
+  max-width: 65%;
+  display: flex;
+  flex-direction: column;
+  animation: msgIn 0.2s ease;
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.received {
+  align-self: flex-start;
+}
+.message.sent {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-content {
+  padding: 11px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.message.received .msg-content {
+  background-color: var(--msg-received);
+  color: var(--text-main);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.message.sent .msg-content {
+  background-color: var(--msg-sent);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+/* =========================================================
+   9. INPUT NHẬP TIN NHẮN
+========================================================= */
+.chat-input-area {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-sidebar);
+  border-top: 1px solid var(--border-color);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.chat-input-area input {
+  flex: 1;
+  background: var(--input-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 14px 20px;
+  border-radius: 24px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.chat-input-area input:focus {
+  border-color: var(--accent-color);
+}
+
+.emoji-btn {
+  font-size: 22px;
+  color: var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Emoji picker */
+.emoji-picker {
+  position: absolute;
+  bottom: 70px;
+  left: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.emoji-picker.open {
+  display: grid;
+}
+
+.emoji-picker span {
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.emoji-picker span:hover {
+  background: var(--hover-bg);
+}
+
+.send-btn {
+  width: 44px;
+  height: 44px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.send-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.send-btn i {
+  color: white;
+  font-size: 17px;
+  margin-left: 2px;
+}
+
+/* Sidebar icons */
+.sidebar-actions i {
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.sidebar-actions i:hover {
+  background: var(--hover-bg);
+}
+
+/* =========================================================
+   10. TYPING INDICATOR
+========================================================= */
+.partner-status.is-typing {
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.typing-indicator span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  animation: typingBounce 1.2s infinite ease-in-out;
+  display: inline-block;
+}
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   11. MIC BUTTON (Giọng nói)
+========================================================= */
+.mic-btn {
+  font-size: 20px;
+  color: var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.mic-btn:hover {
+  transform: scale(1.15);
+}
+
+.mic-btn.mic-active {
+  color: #f02849;
+  animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 40, 73, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(240, 40, 73, 0);
+  }
+}
+
+/* =========================================================
+   12. ATTACH BUTTON (Gửi file)
+========================================================= */
+.attach-btn {
+  font-size: 20px;
+  color: var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.attach-btn:hover {
+  transform: scale(1.15) rotate(-15deg);
+}
+
+/* =========================================================
+   13. FILE PREVIEW BAR
+========================================================= */
+.file-preview-bar {
+  padding: 10px 20px;
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.file-preview-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.file-preview-content span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.file-preview-cancel {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.file-preview-cancel:hover {
+  background: var(--hover-bg);
+}
+
+/* =========================================================
+   14. TIN NHẮN ẢNH
+========================================================= */
+.msg-image {
+  max-width: 260px;
+  max-height: 260px;
+  border-radius: 14px;
+  object-fit: cover;
+  cursor: pointer;
+  display: block;
+  transition: opacity 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.msg-image:hover {
+  opacity: 0.9;
+}
+
+/* =========================================================
+   15. TIN NHẮN FILE
+========================================================= */
+.msg-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--msg-received) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-main) !important;
+}
+
+.msg-file a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.msg-file a:hover {
+  text-decoration: underline;
+}
+.msg-file i {
+  font-size: 20px;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   16. IMAGE VIEWER OVERLAY
+========================================================= */
+.image-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.image-overlay-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.image-overlay-inner img {
+  max-width: 90vw;
+  max-height: 86vh;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.image-overlay-inner button {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   17. RESPONSIVE (Mobile)
+========================================================= */
+@media (max-width: 680px) {
+  .sidebar {
+    width: 72px;
+    min-width: 72px;
+  }
+
+  .sidebar-search,
+  .contact-name,
+  .contact-last-msg,
+  .unread-badge,
+  .user-name {
+    display: none;
+  }
+
+  .contact-item {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .sidebar-header {
+    justify-content: center;
+  }
+}
